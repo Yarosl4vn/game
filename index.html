@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#f3ecdc">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="format-detection" content="telephone=no">
+  <title>Сборник мини-игр</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' fill='%23f3ecdc' stroke='%2333291f' stroke-width='5'/%3E%3Crect x='20' y='20' width='24' height='24' fill='%23c96a4a' stroke='%2333291f' stroke-width='4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+    <header id="hud">
+      <div class="hud-text">
+        <span id="hud-step">Уровень 1 из 10</span>
+        <span class="hud-sep">·</span>
+        <span id="hud-title">Флаппи</span>
+      </div>
+      <div class="hud-actions">
+        <button id="pause-btn" type="button" aria-label="Пауза" title="Пауза">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <rect x="5" y="4" width="5" height="16" fill="currentColor"/>
+            <rect x="14" y="4" width="5" height="16" fill="currentColor"/>
+          </svg>
+        </button>
+        <button id="mute-btn" type="button" aria-label="Звук" title="Звук">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/>
+            <path class="wave" d="M16.5 8.5a5 5 0 0 1 0 7"/>
+            <path class="wave" d="M19 6a8.5 8.5 0 0 1 0 12"/>
+            <path class="cross" d="M16 9l5 6M21 9l-5 6"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main id="stage"></main>
+  </div>
+
+  <!-- СТАРТОВЫЙ ЭКРАН -->
+  <div id="start-screen" class="screen show">
+    <div class="sheet">
+      <div class="sheet-kicker">Сборник мини-игр</div>
+      <h1 class="sheet-title">Десять испытаний</h1>
+      <p class="sheet-text">Десять уровней подряд. Одна ошибка — и ты снова в самом начале, на Флаппи.</p>
+      <ol class="sheet-rules">
+        <li>Флаппи — набери 15 очков</li>
+        <li>Лабиринт — не задень человечка</li>
+        <li>Двери — 10 комнат, верная одна из трёх</li>
+        <li>Стаканчики, математика, крокодил…</li>
+        <li>…и ещё пять уровней до подарка</li>
+      </ol>
+      <button id="start-btn" class="btn btn-primary" type="button">Начать</button>
+      <p class="sheet-note">Управление — пальцем. Пауза — кнопка вверху.</p>
+    </div>
+  </div>
+
+  <!-- ПАУЗА -->
+  <div id="pause-screen" class="screen">
+    <div class="sheet">
+      <div class="sheet-kicker" id="pause-word">Пауза</div>
+      <h2 class="sheet-title sm">Передышка</h2>
+      <p class="sheet-text" id="pause-sub"></p>
+      <button id="resume-btn" class="btn btn-primary" type="button">Продолжить</button>
+      <button id="restart-btn" class="btn" type="button">Начать заново</button>
+      <form id="admin-form" hidden autocomplete="off">
+        <input id="admin-code" type="password" inputmode="numeric" placeholder="Код" aria-label="Код админа">
+        <button class="btn" type="submit">Ввести</button>
+      </form>
+      <div id="admin-levels" hidden></div>
+    </div>
+  </div>
+
+  <!-- ПРОВАЛ -->
+  <div id="overlay" class="screen" aria-live="assertive">
+    <div class="sheet sheet-fail">
+      <div class="fail-mark">✕</div>
+      <div class="sheet-title">Всё сначала!</div>
+      <div class="sheet-text" id="overlay-msg"></div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/stages/01-flappy.js"></script>
+  <script src="js/stages/02-maze.js"></script>
+  <script src="js/stages/03-doors.js"></script>
+  <script src="js/stages/04-cups.js"></script>
+  <script src="js/stages/05-math.js"></script>
+  <script src="js/stages/06-croc.js"></script>
+  <script src="js/stages/07-empty.js"></script>
+  <script src="js/stages/08-quiz.js"></script>
+  <script src="js/stages/09-cipher.js"></script>
+  <script src="js/stages/10-final.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
